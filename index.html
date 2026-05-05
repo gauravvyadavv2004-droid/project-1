@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Surprise</title>
+
+<style>
+body,html{
+ margin:0;
+ font-family:Segoe UI;
+ height:100%;
+ overflow:hidden;
+}
+
+/* Video */
+video{
+ position:fixed;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:-2;
+}
+.overlay{
+ position:fixed;
+ width:100%;
+ height:100%;
+ background:rgba(0,0,0,0.4);
+ z-index:-1;
+}
+
+/* Tiles */
+.grid{
+ height:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:40px;
+}
+.tile{
+ width:260px;
+ height:200px;
+ border-radius:20px;
+ backdrop-filter:blur(15px);
+ background:rgba(255,255,255,0.15);
+ color:#fff;
+ font-size:22px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ cursor:pointer;
+ transition:0.4s;
+}
+.tile:hover{transform:scale(1.1);}
+
+/* Player */
+#player{
+ position:fixed;
+ inset:0;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ background:rgba(0,0,0,0.6);
+ backdrop-filter:blur(20px);
+}
+.card{
+ width:340px;
+ background:#111;
+ border-radius:20px;
+ overflow:hidden;
+ text-align:center;
+}
+.card img{width:100%;}
+.controls{padding:15px;}
+button{
+ padding:10px 20px;
+ border:none;
+ border-radius:20px;
+ cursor:pointer;
+}
+
+/* Next Screen */
+#nextScreen{
+ position:fixed;
+ inset:0;
+ display:none;
+ background:#ffc0cb;
+ flex-direction:column;
+ align-items:center;
+ padding-top:40px;
+ text-align:center;
+}
+#nextScreen img{width:200px;margin:15px;}
+
+.message{
+ width:70%;
+ font-size:19px;
+ line-height:1.6;
+ margin-top:10px;
+ transform:translateY(60px);
+ animation:up 5s forwards;
+}
+@keyframes up{
+ to{transform:translateY(0);}
+}
+
+#closeBtn{
+ margin-top:20px;
+ display:none;
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline>
+ <source src="bg-1.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<!-- Tiles -->
+<div class="grid" id="tiles">
+ <div class="tile" onclick="openPlayer('sunflower.jpg','sunflower.mp3')">Sunshine ☀️</div>
+ <div class="tile" onclick="openPlayer('khyaal.jpg','khyaal.mp3')">A Thought 💭</div>
+ <div class="tile" onclick="openPlayer('for-a-reason.jpg','for-a-reason.mp3')">For a Reason ✨</div>
+</div>
+
+<!-- Player -->
+<div id="player">
+ <div class="card">
+   <img id="cover">
+   <div class="controls">
+     <button onclick="togglePlay()">Play/Pause</button>
+     <button onclick="showNext()">Next</button>
+     <button onclick="closePlayer()">Back</button>
+   </div>
+ </div>
+</div>
+
+<!-- Next Screen -->
+<div id="nextScreen">
+ <img src="bouquet.png">
+ <h3>since i am far here is a small gesture for you</h3>
+
+ <div class="message" onanimationend="showClose()">
+ i hope you are doing well… madam ji all the hard work will pay off.<br>
+ tumhari mehnat dekh kar dil se nikla hai yeh, thank you for helping me.<br>
+ brownie khane ka mann hai tumhare saath.
+ </div>
+
+ <button id="closeBtn" onclick="blastClose()">Close</button>
+</div>
+
+<script>
+let audio=new Audio();
+let playing=false;
+
+function openPlayer(img,song){
+ document.getElementById('player').style.display='flex';
+ document.getElementById('cover').src=img;
+ audio.src=song;
+ audio.play();
+ playing=true;
+}
+
+function togglePlay(){
+ if(playing){audio.pause();} else{audio.play();}
+ playing=!playing;
+}
+
+function closePlayer(){
+ document.getElementById('player').style.display='none';
+}
+
+function showNext(){
+ document.getElementById('player').style.display='none';
+ document.getElementById('nextScreen').style.display='flex';
+}
+
+function showClose(){
+ document.getElementById('closeBtn').style.display='block';
+}
+
+function blastClose(){
+ new Audio('blast.mp3').play();
+ setTimeout(()=>{window.close();},1200);
+}
+
+document.addEventListener('keydown',e=>{
+ if(e.key==="Escape") closePlayer();
+ if(e.code==="Space") togglePlay();
+});
+</script>
+
+</body>
+</html>
